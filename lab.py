@@ -3,10 +3,6 @@ import json
 import math
 
 
-def todo(name):
-    raise NotImplementedError(f"Complete {name} in lab.py · 请在 lab.py 补全 {name}")
-
-
 def dot(a, b):
     return sum(x*y for x, y in zip(a, b, strict=True))
 
@@ -31,8 +27,7 @@ def lab12(rng):
     """Measure directions, subspace angles, and nonlinear cross-effects."""
     directions = [unit([a, 1-a, 0]) for a in [.5, .75, 1]]
     # With first basis vector shared, only the second axis tilts.
-    # TODO angle · See README.md for the exercise.
-    angle = todo("angle")
+    angle = math.degrees(math.acos(dot([0, 1, 0], unit([0, 1, 1]))))
     def downstream(h):
         x, y, z = h
         return [x, y+x*x, z]
